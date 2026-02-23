@@ -1,0 +1,2096 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Just Dragons 🐉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --dragon-gold: #ffd700;
+            --dragon-silver: #c0c0c0;
+            --dragon-bronze: #cd7f32;
+            --midnight: #000000;
+            --void-purple: #1a0033;
+            --ember-red: #ff4500;
+            --frost-blue: #b0e0e6;
+            --mystic-teal: #20b2aa;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--midnight);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--dragon-silver);
+        }
+        
+        /* Silver Glitter Animation */
+        .glitter {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #ffffff 0%, #c0c0c0 50%, transparent 100%);
+            border-radius: 50%;
+            animation: glitter 3s infinite;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 10px #ffffff, 0 0 20px #c0c0c0;
+        }
+        
+        @keyframes glitter {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Floating Dragon Scales */
+        .dragon-scale {
+            position: fixed;
+            font-size: 1.5rem;
+            animation: float-scale 15s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+            filter: drop-shadow(0 0 5px var(--dragon-silver));
+        }
+        
+        @keyframes float-scale {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Fire Particles */
+        .ember {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #ff6b35 0%, #ff4500 50%, transparent 100%);
+            border-radius: 50%;
+            animation: rise-ember 8s infinite ease-in;
+            pointer-events: none;
+            z-index: 0;
+            box-shadow: 0 0 10px #ff4500;
+        }
+        
+        @keyframes rise-ember {
+            0% { bottom: -50px; opacity: 0; transform: translateX(0); }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { bottom: 100vh; opacity: 0; transform: translateX(100px); }
+        }
+        
+        /* Navigation */
+        .nav-bar {
+            background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(26,0,51,0.9) 100%);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--dragon-silver);
+            box-shadow: 0 0 30px rgba(192,192,192,0.3);
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--dragon-silver) 0%, #ffffff 50%, var(--dragon-silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            text-shadow: 0 0 30px rgba(192,192,192,0.5);
+            letter-spacing: 3px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dragon-silver);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-links a::before {
+            content: '✦';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--dragon-gold);
+            border: 1px solid var(--dragon-gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.3), inset 0 0 20px rgba(255,215,0,0.1);
+            text-shadow: 0 0 10px var(--dragon-gold);
+        }
+        
+        .nav-links a:hover::before, .nav-links a.active::before {
+            left: 5px;
+            opacity: 1;
+        }
+        
+        /* Main Container */
+        .main-container {
+            margin-top: 100px;
+            padding: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Home Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '✦';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: var(--dragon-gold);
+            animation: pulse-star 2s infinite;
+        }
+        
+        @keyframes pulse-star {
+            0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.2); }
+        }
+        
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--dragon-silver) 0%, #ffffff 25%, var(--dragon-gold) 50%, #ffffff 75%, var(--dragon-silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 60px rgba(255,215,0,0.5);
+            letter-spacing: 10px;
+            animation: title-shine 4s infinite;
+        }
+        
+        @keyframes title-shine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .dedication {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--dragon-gold);
+            margin-bottom: 40px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            color: var(--dragon-silver);
+            line-height: 1.8;
+            font-style: italic;
+        }
+        
+        .dragon-emoji {
+            font-size: 6rem;
+            display: inline-block;
+            animation: dragon-breathe 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px var(--ember-red));
+        }
+        
+        @keyframes dragon-breathe {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px var(--ember-red)); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 40px #ff6b35) drop-shadow(0 0 60px var(--dragon-gold)); }
+        }
+        
+        .feature-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, rgba(26,0,51,0.8) 0%, rgba(0,0,0,0.9) 100%);
+            border: 2px solid var(--dragon-silver);
+            border-radius: 20px;
+            padding: 50px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--dragon-gold);
+            box-shadow: 0 20px 60px rgba(255,215,0,0.2), 0 0 100px rgba(192,192,192,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px var(--dragon-silver));
+        }
+        
+        .feature-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--dragon-gold);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+        
+        .feature-card p {
+            color: var(--dragon-silver);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            color: var(--dragon-gold);
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 0 40px rgba(255,215,0,0.5);
+            letter-spacing: 8px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '✦ ✦ ✦';
+            display: block;
+            font-size: 1.5rem;
+            color: var(--dragon-silver);
+            margin-top: 20px;
+            letter-spacing: 20px;
+        }
+        
+        /* Learn Section - Dragon Cards */
+        .dragon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .dragon-card {
+            background: linear-gradient(180deg, rgba(26,0,51,0.9) 0%, rgba(0,0,0,0.95) 100%);
+            border: 2px solid var(--dragon-silver);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .dragon-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .dragon-card:hover::after {
+            left: 100%;
+        }
+        
+        .dragon-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--dragon-gold);
+            box-shadow: 0 30px 60px rgba(255,215,0,0.15);
+        }
+        
+        .dragon-header {
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dragon-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+        }
+        
+        .dragon-header.fire::before { background: linear-gradient(135deg, #ff4500, #ff6b35); }
+        .dragon-header.ice::before { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+        .dragon-header.storm::before { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+        .dragon-header.earth::before { background: linear-gradient(135deg, #00b894, #00cec9); }
+        .dragon-header.shadow::before { background: linear-gradient(135deg, #2d3436, #636e72); }
+        .dragon-header.gold::before { background: linear-gradient(135deg, #ffd700, #fdcb6e); }
+        
+        .dragon-header h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .element-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .dragon-body {
+            padding: 30px;
+        }
+        
+        .dragon-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(192,192,192,0.2);
+            font-size: 1.1rem;
+        }
+        
+        .dragon-stat:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-name {
+            color: var(--dragon-silver);
+            font-weight: 600;
+        }
+        
+        .stat-value {
+            color: var(--dragon-gold);
+            font-weight: 700;
+        }
+        
+        .lore-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--dragon-silver);
+            color: var(--dragon-silver);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .lore-btn:hover {
+            background: var(--dragon-gold);
+            color: black;
+            border-color: var(--dragon-gold);
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+        }
+        
+        .dragon-lore {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: rgba(0,0,0,0.5);
+        }
+        
+        .dragon-lore.open {
+            max-height: 600px;
+        }
+        
+        .lore-content {
+            padding: 30px;
+            color: var(--dragon-silver);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        /* Games Section */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+        }
+        
+        .game-card {
+            background: linear-gradient(180deg, rgba(26,0,51,0.9) 0%, rgba(0,0,0,0.95) 100%);
+            border: 2px solid var(--dragon-silver);
+            border-radius: 25px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--dragon-gold), var(--dragon-silver), var(--dragon-gold));
+        }
+        
+        .game-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--dragon-gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* Hoard Game */
+        .hoard-cave {
+            background: radial-gradient(ellipse at center, #2d1b4e 0%, #000000 100%);
+            border-radius: 20px;
+            padding: 30px;
+            height: 450px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--dragon-gold);
+            box-shadow: inset 0 0 100px rgba(255,215,0,0.1);
+        }
+        
+        .treasure {
+            position: absolute;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 10px var(--dragon-gold));
+            animation: treasure-float 3s ease-in-out infinite;
+        }
+        
+        @keyframes treasure-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .treasure:hover {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 20px var(--dragon-gold)) drop-shadow(0 0 40px #ff6b35);
+        }
+        
+        .treasure.collected {
+            animation: collect 0.5s ease forwards;
+        }
+        
+        @keyframes collect {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        
+        .hoard-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 25px;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .hoard-stat {
+            text-align: center;
+        }
+        
+        .hoard-stat-value {
+            font-size: 2.5rem;
+            color: var(--dragon-gold);
+            font-weight: 900;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+        
+        .hoard-stat-label {
+            color: var(--dragon-silver);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* Rune Match Game */
+        .rune-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .rune-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #1a0033 0%, #000000 100%);
+            border: 2px solid var(--dragon-silver);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rune-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: all 0.4s ease;
+        }
+        
+        .rune-card:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .rune-card:hover {
+            border-color: var(--dragon-gold);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,215,0,0.2);
+        }
+        
+        .rune-card.flipped {
+            background: linear-gradient(135deg, #2d1b4e 0%, #1a0033 100%);
+            border-color: var(--dragon-gold);
+        }
+        
+        .rune-card.matched {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            border-color: #2ecc71;
+            animation: rune-glow 1s ease infinite alternate;
+        }
+        
+        @keyframes rune-glow {
+            from { box-shadow: 0 0 20px #2ecc71; }
+            to { box-shadow: 0 0 40px #2ecc71, 0 0 60px #2ecc71; }
+        }
+        
+        /* Element Quiz */
+        .element-orb {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            animation: orb-pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 60px rgba(255,255,255,0.2);
+        }
+        
+        @keyframes orb-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .quiz-container {
+            background: rgba(0,0,0,0.5);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            border: 1px solid rgba(192,192,192,0.2);
+        }
+        
+        .quiz-question {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--dragon-gold);
+            margin-bottom: 25px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .quiz-option {
+            padding: 20px;
+            background: linear-gradient(90deg, rgba(26,0,51,0.8) 0%, rgba(0,0,0,0.8) 100%);
+            border: 1px solid var(--dragon-silver);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--dragon-silver);
+            text-align: left;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--dragon-gold);
+            transform: translateX(10px);
+            box-shadow: 0 0 30px rgba(255,215,0,0.1);
+        }
+        
+        .quiz-option.correct {
+            background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+            border-color: #2ecc71;
+            color: white;
+        }
+        
+        .quiz-option.wrong {
+            background: linear-gradient(90deg, #c0392b 0%, #e74c3c 100%);
+            border-color: #e74c3c;
+            color: white;
+        }
+        
+        /* Stories Section */
+        .tome-container {
+            display: grid;
+            gap: 50px;
+        }
+        
+        .tome {
+            background: linear-gradient(180deg, rgba(26,0,51,0.9) 0%, rgba(0,0,0,0.95) 100%);
+            border: 3px solid var(--dragon-silver);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @media (min-width: 900px) {
+            .tome {
+                flex-direction: row;
+            }
+        }
+        
+        .tome::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c0c0c0' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        .tome-cover {
+            width: 100%;
+            min-height: 250px;
+            background: linear-gradient(135deg, #1a0033 0%, #000000 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+            border-bottom: 3px solid var(--dragon-silver);
+        }
+        
+        @media (min-width: 900px) {
+            .tome-cover {
+                width: 350px;
+                min-height: auto;
+                border-bottom: none;
+                border-right: 3px solid var(--dragon-silver);
+            }
+        }
+        
+        .tome-cover::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid var(--dragon-gold);
+            border-radius: 10px;
+            opacity: 0.5;
+        }
+        
+        .tome-content {
+            padding: 50px;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tome-content h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--dragon-gold);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+        
+        .tome-meta {
+            color: var(--dragon-silver);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            font-style: italic;
+            opacity: 0.8;
+        }
+        
+        .tome-preview {
+            color: #b0b0b0;
+            line-height: 2;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .read-tome-btn {
+            background: transparent;
+            color: var(--dragon-gold);
+            border: 2px solid var(--dragon-gold);
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .read-tome-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.2), transparent);
+            transition: all 0.4s ease;
+        }
+        
+        .read-tome-btn:hover::before {
+            left: 100%;
+        }
+        
+        .read-tome-btn:hover {
+            background: var(--dragon-gold);
+            color: black;
+            box-shadow: 0 0 40px rgba(255,215,0,0.4);
+        }
+        
+        /* Footer Tribute */
+        .aunt-tribute {
+            text-align: center;
+            padding: 60px 40px;
+            margin-top: 80px;
+            border-top: 2px solid var(--dragon-silver);
+            position: relative;
+        }
+        
+        .aunt-tribute::before {
+            content: '❦';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: var(--dragon-gold);
+            background: black;
+            padding: 0 20px;
+        }
+        
+        .aunt-tribute h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--dragon-gold);
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+        
+        .aunt-tribute p {
+            color: var(--dragon-silver);
+            font-size: 1.3rem;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--dragon-silver), var(--dragon-gold));
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--dragon-gold), var(--dragon-silver));
+        }
+    </style>
+</head>
+<body>
+    <!-- Silver Glitter Effects -->
+    <div class="glitter" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+    <div class="glitter" style="top: 20%; left: 15%; animation-delay: 0.5s;"></div>
+    <div class="glitter" style="top: 15%; left: 25%; animation-delay: 1s;"></div>
+    <div class="glitter" style="top: 30%; left: 35%; animation-delay: 1.5s;"></div>
+    <div class="glitter" style="top: 25%; left: 45%; animation-delay: 2s;"></div>
+    <div class="glitter" style="top: 40%; left: 55%; animation-delay: 2.5s;"></div>
+    <div class="glitter" style="top: 35%; left: 65%; animation-delay: 3s;"></div>
+    <div class="glitter" style="top: 50%; left: 75%; animation-delay: 3.5s;"></div>
+    <div class="glitter" style="top: 45%; left: 85%; animation-delay: 4s;"></div>
+    <div class="glitter" style="top: 60%; left: 95%; animation-delay: 4.5s;"></div>
+    <div class="glitter" style="top: 55%; left: 10%; animation-delay: 5s;"></div>
+    <div class="glitter" style="top: 70%; left: 20%; animation-delay: 5.5s;"></div>
+    <div class="glitter" style="top: 65%; left: 30%; animation-delay: 6s;"></div>
+    <div class="glitter" style="top: 80%; left: 40%; animation-delay: 6.5s;"></div>
+    <div class="glitter" style="top: 75%; left: 50%; animation-delay: 7s;"></div>
+    <div class="glitter" style="top: 90%; left: 60%; animation-delay: 7.5s;"></div>
+    <div class="glitter" style="top: 85%; left: 70%; animation-delay: 8s;"></div>
+    <div class="glitter" style="top: 95%; left: 80%; animation-delay: 8.5s;"></div>
+    <div class="glitter" style="top: 5%; left: 90%; animation-delay: 9s;"></div>
+    
+    <!-- Floating Dragon Scales -->
+    <div class="dragon-scale" style="left: 5%; animation-duration: 20s; animation-delay: 0s;">🐉</div>
+    <div class="dragon-scale" style="left: 15%; animation-duration: 25s; animation-delay: 5s;">✦</div>
+    <div class="dragon-scale" style="left: 25%; animation-duration: 22s; animation-delay: 10s;">🐲</div>
+    <div class="dragon-scale" style="left: 35%; animation-duration: 28s; animation-delay: 3s;">✧</div>
+    <div class="dragon-scale" style="left: 45%; animation-duration: 24s; animation-delay: 8s;">🐉</div>
+    <div class="dragon-scale" style="left: 55%; animation-duration: 26s; animation-delay: 12s;">✦</div>
+    <div class="dragon-scale" style="left: 65%; animation-duration: 21s; animation-delay: 6s;">🐲</div>
+    <div class="dragon-scale" style="left: 75%; animation-duration: 27s; animation-delay: 15s;">✧</div>
+    <div class="dragon-scale" style="left: 85%; animation-duration: 23s; animation-delay: 9s;">🐉</div>
+    <div class="dragon-scale" style="left: 95%; animation-duration: 29s; animation-delay: 2s;">✦</div>
+    
+    <!-- Fire Embers -->
+    <div class="ember" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="ember" style="left: 30%; animation-delay: 2s;"></div>
+    <div class="ember" style="left: 50%; animation-delay: 4s;"></div>
+    <div class="ember" style="left: 70%; animation-delay: 6s;"></div>
+    <div class="ember" style="left: 90%; animation-delay: 8s;"></div>
+
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="logo" onclick="showSection('home')">🐉 Just Dragons</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showSection('home')" class="nav-link active">Home</a></li>
+            <li><a href="#" onclick="showSection('learn')" class="nav-link">Bestiary</a></li>
+            <li><a href="#" onclick="showSection('games')" class="nav-link">Quests</a></li>
+            <li><a href="#" onclick="showSection('stories')" class="nav-link">Legends</a></li>
+        </ul>
+    </nav>
+
+
+    <div class="main-container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="dragon-emoji">🐉</div>
+                <h1>JUST DRAGONS</h1>
+                <div class="dedication">✦ Dedicated to a Beloved Aunt ✦</div>
+                <p>Enter a realm where ancient wyrms soar through starlit skies, where hoards of gold gleam in shadowed caves, and where magic flows as freely as the rivers of old. Here, dragons are not merely beasts—they are legends, guardians, and gods of the sky.</p>
+            </div>
+            
+            <div class="feature-cards">
+                <div class="feature-card" onclick="showSection('learn')">
+                    <div class="feature-icon">📜</div>
+                    <h3>The Bestiary</h3>
+                    <p>Discover the six great dragon families—Fire, Ice, Storm, Earth, Shadow, and Gold. Learn their powers, their hoards, and their ancient wisdom.</p>
+                </div>
+                
+                <div class="feature-card" onclick="showSection('games')">
+                    <div class="feature-icon">⚔️</div>
+                    <h3>Epic Quests</h3>
+                    <p>Test your worth! Raid dragon hoards, match ancient runes, and prove your knowledge in the Trial of Elements.</p>
+                </div>
+                
+                <div class="feature-card" onclick="showSection('stories')">
+                    <div class="feature-icon">📖</div>
+                    <h3>Ancient Legends</h3>
+                    <p>Read tales of dragon riders, cursed princes, and the last great war between wyrms and men. Stories to ignite the imagination.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Learn Section -->
+        <section id="learn" class="section">
+            <h2 class="section-title">The Great Bestiary</h2>
+            
+            <div class="dragon-grid">
+                <div class="dragon-card">
+                    <div class="dragon-header fire">
+                        <h3>🔥 Ignis the Eternal</h3>
+                        <span class="element-badge">Fire Dragon</span>
+                    </div>
+                    <div class="dragon-body">
+                        <div class="dragon-stat">
+                            <span class="stat-name">Hoard Size</span>
+                            <span class="stat-value">50,000 gold pieces</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Wingspan</span>
+                            <span class="stat-value">120 feet</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Fire Temperature</span>
+                            <span class="stat-value">3,000°F</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Lair</span>
+                            <span class="stat-value">Mount Doom</span>
+                        </div>
+                    </div>
+                    <button class="lore-btn" onclick="toggleLore(this)">Reveal Lore ▼</button>
+                    <div class="dragon-lore">
+                        <div class="lore-content">
+                            <p>Ignis is the eldest of the fire wyrms, said to have been born from the heart of a dying star. His scales shimmer like cooling lava, and his eyes burn with the fury of a thousand suns. He sleeps beneath Mount Doom, where the earth itself melts at his breath.</p>
+                            <p><strong>Legend tells</strong> that Ignis once spared a village because a child offered him a single perfect ruby. To this day, that village prospers, protected by the dragon's fiery gaze.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="dragon-card">
+                    <div class="dragon-header ice">
+                        <h3>❄️ Frostbane</h3>
+                        <span class="element-badge">Ice Dragon</span>
+                    </div>
+                    <div class="dragon-body">
+                        <div class="dragon-stat">
+                            <span class="stat-name">Hoard Size</span>
+                            <span class="stat-value">Ancient artifacts</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Wingspan</span>
+                            <span class="stat-value">100 feet</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Breath Weapon</span>
+                            <span class="stat-value">Absolute Zero</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Lair</span>
+                            <span class="stat-value">Crystal Spire</span>
+                        </div>
+                    </div>
+                    <button class="lore-btn" onclick="toggleLore(this)">Reveal Lore ▼</button>
+                    <div class="dragon-lore">
+                        <div class="lore-content">
+                            <p>Frostbane's scales are diamonds formed under impossible pressure. Where she flies, winter follows. Her breath doesn't just freeze—it stops time itself, preserving her victims in eternal ice.</p>
+                            <p><strong>The Frozen Knights</strong> still stand in her cavern, adventurers who dared challenge her a thousand years ago, their faces locked in expressions of awe and terror.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="dragon-card">
+                    <div class="dragon-header storm">
+                        <h3>⚡ Thunderwing</h3>
+                        <span class="element-badge">Storm Dragon</span>
+                    </div>
+                    <div class="dragon-body">
+                        <div class="dragon-stat">
+                            <span class="stat-name">Hoard Size</span>
+                            <span class="stat-value">Lightning crystals</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Wingspan</span>
+                            <span class="stat-value">150 feet</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Flight Speed</span>
+                            <span class="stat-value">Speed of sound</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Lair</span>
+                            <span class="stat-value">Eye of the Storm</span>
+                        </div>
+                    </div>
+                    <button class="lore-btn" onclick="toggleLore(this)">Reveal Lore ▼</button>
+                    <div class="dragon-lore">
+                        <div class="lore-content">
+                            <p>Thunderwing never lands. He rides the eternal storm that circles the world, sleeping on clouds, feeding on lightning. His roar is thunder; his strike, lightning.</p>
+                            <p><strong>Sailors pray to him</strong>, for it is said he decides which ships pass safely and which are claimed by the sea. Offer him silver, and the storm calms. Offer him gold, and the winds fill your sails.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="dragon-card">
+                    <div class="dragon-header earth">
+                        <h3>🌿 Terramoth</h3>
+                        <span class="element-badge">Earth Dragon</span>
+                    </div>
+                    <div class="dragon-body">
+                        <div class="dragon-stat">
+                            <span class="stat-name">Hoard Size</span>
+                            <span class="stat-value">Gemstone veins</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Length</span>
+                            <span class="stat-value">300 feet</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Special Power</span>
+                            <span class="stat-value">Growth magic</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Lair</span>
+                            <span class="stat-value">World Root</span>
+                        </div>
+                    </div>
+                    <button class="lore-btn" onclick="toggleLore(this)">Reveal Lore ▼</button>
+                    <div class="dragon-lore">
+                        <div class="lore-content">
+                            <p>Terramoth is less a dragon and more a living mountain. Moss grows on his back; trees take root in his scales. He has slept for ten thousand years, and forests have grown over him.</p>
+                            <p><strong>Druids worship him</strong> as the father of all growing things. It is said that when he finally wakes, the world will bloom or burn—none know which.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="dragon-card">
+                    <div class="dragon-header shadow">
+                        <h3>🌑 Nocturne</h3>
+                        <span class="element-badge">Shadow Dragon</span>
+                    </div>
+                    <div class="dragon-body">
+                        <div class="dragon-stat">
+                            <span class="stat-name">Hoard Size</span>
+                            <span class="stat-value">Secrets & souls</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Visibility</span>
+                            <span class="stat-value">Near invisible</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Special Power</span>
+                            <span class="stat-value">Dream walking</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Lair</span>
+                            <span class="stat-value">The Void Between Stars</span>
+                        </div>
+                    </div>
+                    <button class="lore-btn" onclick="toggleLore(this)">Reveal Lore ▼</button>
+                    <div class="dragon-lore">
+                        <div class="lore-content">
+                            <p>Nocturne does not exist in the light. She is the darkness between stars, the shadow behind your shoulder, the nightmare you can't remember. She collects secrets the way other dragons collect gold.</p>
+                            <p><strong>Whisper your secrets to the dark</strong>, and she hears. Some say she'll grant you power for a price. Others say she simply knows—and knowledge is the greatest power of all.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="dragon-card">
+                    <div class="dragon-header gold">
+                        <h3>👑 Aurelius the Magnificent</h3>
+                        <span class="element-badge">Gold Dragon</span>
+                    </div>
+                    <div class="dragon-body">
+                        <div class="dragon-stat">
+                            <span class="stat-name">Hoard Size</span>
+                            <span class="stat-value">Infinite</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Age</span>
+                            <span class="stat-value">Timeless</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Power</span>
+                            <span class="stat-value">Reality shaping</span>
+                        </div>
+                        <div class="dragon-stat">
+                            <span class="stat-name">Lair</span>
+                            <span class="stat-value">The Sun Itself</span>
+                        </div>
+                    </div>
+                    <button class="lore-btn" onclick="toggleLore(this)">Reveal Lore ▼</button>
+                    <div class="dragon-lore">
+                        <div class="lore-content">
+                            <p>Aurelius is the first dragon, the father of all wyrms. He is benevolence incarnate, wisdom given form. His scales are pure sunlight; his breath, the dawn that banishes darkness.</p>
+                            <p><strong>Once every thousand years</strong>, he descends to choose a mortal champion. Those chosen are granted a single wish—but the wise know that Aurelius's true gift is the wisdom to wish for what you truly need, not what you merely want.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <h2 class="section-title">Epic Quests</h2>
+            
+            <div class="games-container">
+                <!-- Dragon's Hoard -->
+                <div class="game-card">
+                    <h3>💎 Raid the Dragon's Hoard</h3>
+                    <p>Quick! The dragon sleeps! Grab as much treasure as you can in 30 seconds, but don't wake the beast!</p>
+                    <div class="hoard-cave" id="hoardCave" onclick="checkWake(event)">
+                        <div style="color: var(--dragon-silver); text-align: center; margin-top: 180px; font-size: 1.3rem; font-style: italic;">
+                            Click "Enter Cave" to begin your raid...
+                        </div>
+                    </div>
+                    <div class="hoard-stats">
+                        <div class="hoard-stat">
+                            <div class="hoard-stat-value" id="goldCount">0</div>
+                            <div class="hoard-stat-label">Gold</div>
+                        </div>
+                        <div class="hoard-stat">
+                            <div class="hoard-stat-value" id="timeLeft">30</div>
+                            <div class="hoard-stat-label">Seconds</div>
+                        </div>
+                        <div class="hoard-stat">
+                            <div class="hoard-stat-value" id="dangerLevel">0%</div>
+                            <div class="hoard-stat-label">Danger</div>
+                        </div>
+                    </div>
+                    <button onclick="startRaid()" id="raidBtn" style="width: 100%; margin-top: 25px; padding: 18px; background: linear-gradient(90deg, var(--dragon-gold), #ff6b35); color: black; border: none; border-radius: 12px; cursor: pointer; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.3rem; letter-spacing: 3px;">Enter Cave</button>
+                </div>
+
+
+                <!-- Rune Match -->
+                <div class="game-card">
+                    <h3>🔮 Match the Ancient Runes</h3>
+                    <p>Unlock dragon magic by matching pairs of mystical runes. Beware—the magic fades quickly!</p>
+                    <div class="rune-grid" id="runeGrid"></div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <span style="color: var(--dragon-gold); font-family: 'Cinzel', serif; font-size: 1.3rem;">Moves: <span id="runeMoves">0</span></span>
+                        <button onclick="initRuneGame()" style="margin-left: 30px; padding: 12px 30px; background: transparent; border: 2px solid var(--dragon-gold); color: var(--dragon-gold); font-family: 'Cinzel', serif; font-weight: 700; cursor: pointer; border-radius: 8px;">New Game</button>
+                    </div>
+                </div>
+
+
+                <!-- Element Quiz -->
+                <div class="game-card" style="grid-column: 1 / -1;">
+                    <h3>🌟 The Trial of Elements</h3>
+                    <p>Prove your knowledge of dragonkind to earn the Mark of the Wyrm!</p>
+                    <div class="element-orb" id="elementOrb" style="background: radial-gradient(circle, #ffd700 0%, #ff6b35 50%, #000000 100%);">🔥</div>
+                    <div class="quiz-container" id="dragonQuiz">
+                        <div class="quiz-question" id="quizQuestion">The dragons await your wisdom...</div>
+                        <div class="quiz-options" id="quizOptions"></div>
+                        <div class="quiz-score" id="quizScore" style="text-align: center; color: var(--dragon-gold); font-family: 'Cinzel', serif; font-size: 1.5rem; margin-top: 20px;">Score: 0/0</div>
+                        <button onclick="nextDragonQuestion()" id="dragonNextBtn" style="display: none; margin-top: 25px; width: 100%; padding: 15px; background: linear-gradient(90deg, var(--dragon-gold), var(--dragon-silver)); color: black; border: none; border-radius: 8px; cursor: pointer; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.2rem; letter-spacing: 2px;">Continue Trial →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Stories Section -->
+        <section id="stories" class="section">
+            <h2 class="section-title">Ancient Legends</h2>
+            
+            <div class="tome-container">
+                <div class="tome">
+                    <div class="tome-cover">🐲</div>
+                    <div class="tome-content">
+                        <h3>The Last Dragon Rider</h3>
+                        <div class="tome-meta">A tale of friendship and sacrifice • 8 min read</div>
+                        <div class="tome-preview">
+                            When the great war came, all dragon riders were called to battle. All except Kael, youngest of the order, left behind to guard the hatcheries. He thought his war would be quiet. He was wrong. For while the armies clashed in distant lands, an ancient evil awoke beneath the mountains—and only a boy and his dragon stood in its way...
+                        </div>
+                        <button class="read-tome-btn" onclick="readLegend('rider')">Read Legend</button>
+                    </div>
+                </div>
+
+
+                <div class="tome">
+                    <div class="tome-cover">💍</div>
+                    <div class="tome-content">
+                        <h3>The Curse of the Golden Hoard</h3>
+                        <div class="tome-meta">A warning to the greedy • 6 min read</div>
+                        <div class="tome-preview">
+                            King Aldric was the richest man in the world, yet he wanted more. When he heard of Aurelius's infinite hoard, he devised a plan to steal it. He forged a ring that could turn the dragon's heart to stone. But Aurelius did not strike him down. Instead, the dragon granted his wish—transforming Aldric into gold itself, adding him to the hoard eternal...
+                        </div>
+                        <button class="read-tome-btn" onclick="readLegend('curse')">Read Legend</button>
+                    </div>
+                </div>
+
+
+                <div class="tome">
+                    <div class="tome-cover">🥚</div>
+                    <div class="tome-content">
+                        <h3>The Dragon's Daughter</h3>
+                        <div class="tome-meta">A story of found family • 7 min read</div>
+                        <div class="tome-preview">
+                            They found her in the ashes of the village, wrapped in dragon scales, the only survivor. The dragon Ignis had destroyed everything—yet he had spared her, even protected her. The monks raised her as their own, but she always felt the call of fire. On her seventeenth birthday, she climbed Mount Doom to meet her fate—and learned that mercy can come from the most unexpected places...
+                        </div>
+                        <button class="read-tome-btn" onclick="readLegend('daughter')">Read Legend</button>
+                    </div>
+                </div>
+
+
+                <div class="tome">
+                    <div class="tome-cover">⚔️</div>
+                    <div class="tome-content">
+                        <h3>The War of Wyrms and Men</h3>
+                        <div class="tome-meta">The history of a world changed • 10 min read</div>
+                        <div class="tome-preview">
+                            For three thousand years, dragons ruled the sky and men cowered below. Then came the Sorcerer-Kings, who learned to bind dragons to their will. The world burned in the war that followed. Kingdoms fell. Dragons died. When the dust settled, both races were diminished. This is the story of that war—and the fragile peace that followed...
+                        </div>
+                        <button class="read-tome-btn" onclick="readLegend('war')">Read Legend</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Aunt Tribute -->
+        <div class="aunt-tribute">
+            <h4>✦ For My Beloved Aunt ✦</h4>
+            <p>"Dragons are not monsters to be slain, but wonders to be cherished. Thank you for teaching me to see the magic in the world, to seek the beauty in darkness, and to always believe in legends. This realm is yours."</p>
+        </div>
+    </div>
+
+
+    <script>
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            window.scrollTo(0, 0);
+        }
+
+
+        // Toggle Lore
+        function toggleLore(btn) {
+            const lore = btn.nextElementSibling;
+            lore.classList.toggle('open');
+            btn.textContent = lore.classList.contains('open') ? 'Seal Lore ▲' : 'Reveal Lore ▼';
+        }
+
+
+        // Dragon's Hoard Game
+        let hoardGold = 0;
+        let hoardTime = 30;
+        let danger = 0;
+        let raidActive = false;
+        let raidInterval;
+        let treasureInterval;
+
+
+        function startRaid() {
+            if (raidActive) return;
+            raidActive = true;
+            hoardGold = 0;
+            hoardTime = 30;
+            danger = 0;
+            
+            document.getElementById('goldCount').textContent = hoardGold;
+            document.getElementById('timeLeft').textContent = hoardTime;
+            document.getElementById('dangerLevel').textContent = danger + '%';
+            document.getElementById('raidBtn').textContent = 'Raid in Progress...';
+            document.getElementById('raidBtn').disabled = true;
+            
+            const cave = document.getElementById('hoardCave');
+            cave.innerHTML = '';
+            
+            raidInterval = setInterval(() => {
+                hoardTime--;
+                document.getElementById('timeLeft').textContent = hoardTime;
+                
+                // Increase danger over time
+                if (hoardTime % 5 === 0 && danger < 100) {
+                    danger += 10;
+                    document.getElementById('dangerLevel').textContent = danger + '%';
+                    if (danger >= 50) {
+                        document.getElementById('dangerLevel').style.color = '#ff6b35';
+                    }
+                    if (danger >= 80) {
+                        document.getElementById('dangerLevel').style.color = '#ff0000';
+                    }
+                }
+                
+                if (hoardTime <= 0 || danger >= 100) {
+                    endRaid();
+                }
+            }, 1000);
+            
+            treasureInterval = setInterval(spawnTreasure, 600);
+        }
+
+
+        function spawnTreasure() {
+            if (!raidActive) return;
+            const cave = document.getElementById('hoardCave');
+            const treasures = ['💎', '👑', '💍', '🏺', '⚔️', '🛡️', '💰', '🗝️'];
+            const treasure = document.createElement('div');
+            treasure.className = 'treasure';
+            treasure.textContent = treasures[Math.floor(Math.random() * treasures.length)];
+            treasure.style.left = Math.random() * 85 + 5 + '%';
+            treasure.style.top = Math.random() * 75 + 10 + '%';
+            treasure.style.animationDelay = Math.random() * 2 + 's';
+            
+            treasure.onclick = (e) => {
+                e.stopPropagation();
+                collectTreasure(treasure);
+            };
+            
+            cave.appendChild(treasure);
+            
+            setTimeout(() => {
+                if (treasure.parentNode) treasure.remove();
+            }, 3000);
+        }
+
+
+        function collectTreasure(treasure) {
+            if (!raidActive) return;
+            hoardGold += Math.floor(Math.random() * 100) + 50;
+            document.getElementById('goldCount').textContent = hoardGold;
+            treasure.classList.add('collected');
+            setTimeout(() => treasure.remove(), 500);
+        }
+
+
+        function checkWake(e) {
+            if (!raidActive) return;
+            if (e.target.id === 'hoardCave') {
+                danger += 5;
+                document.getElementById('dangerLevel').textContent = danger + '%';
+                if (danger >= 100) endRaid();
+            }
+        }
+
+
+        function endRaid() {
+            raidActive = false;
+            clearInterval(raidInterval);
+            clearInterval(treasureInterval);
+            
+            const cave = document.getElementById('hoardCave');
+            let message = '';
+            if (danger >= 100) {
+                message = `The dragon wakes! You escaped with ${hoardGold} gold!`;
+            } else {
+                message = `Time's up! You stole ${hoardGold} gold!`;
+            }
+            
+            cave.innerHTML = `<div style="color: var(--dragon-gold); text-align: center; margin-top: 150px; font-size: 1.5rem; font-family: Cinzel; text-shadow: 0 0 20px var(--dragon-gold);">${message}<br><button onclick="startRaid()" style="margin-top: 30px; padding: 15px 30px; background: linear-gradient(90deg, var(--dragon-gold), #ff6b35); color: black; border: none; border-radius: 8px; cursor: pointer; font-family: Cinzel; font-weight: 700; font-size: 1.1rem;">Raid Again</button></div>`;
+            
+            document.getElementById('raidBtn').textContent = 'Enter Cave';
+            document.getElementById('raidBtn').disabled = false;
+        }
+
+
+        // Rune Match Game
+        let runeCards = [];
+        let flippedRunes = [];
+        let matchedRunePairs = 0;
+        let runeMoves = 0;
+
+
+        function initRuneGame() {
+            const grid = document.getElementById('runeGrid');
+            const runes = ['ᚠ', 'ᚠ', 'ᚢ', 'ᚢ', 'ᚦ', 'ᚦ', 'ᚨ', 'ᚨ', 'ᚱ', 'ᚱ', 'ᚲ', 'ᚲ'];
+            
+            runes.sort(() => Math.random() - 0.5);
+            
+            grid.innerHTML = '';
+            runeCards = [];
+            flippedRunes = [];
+            matchedRunePairs = 0;
+            runeMoves = 0;
+            document.getElementById('runeMoves').textContent = runeMoves;
+            
+            runes.forEach((rune, index) => {
+                const card = document.createElement('div');
+                card.className = 'rune-card';
+                card.dataset.rune = rune;
+                card.dataset.index = index;
+                card.textContent = '✦';
+                card.onclick = () => flipRune(card);
+                grid.appendChild(card);
+                runeCards.push(card);
+            });
+        }
+
+
+        function flipRune(card) {
+            if (card.classList.contains('flipped') || card.classList.contains('matched') || flippedRunes.length >= 2) return;
+            
+            card.classList.add('flipped');
+            card.textContent = card.dataset.rune;
+            flippedRunes.push(card);
+            
+            if (flippedRunes.length === 2) {
+                runeMoves++;
+                document.getElementById('runeMoves').textContent = runeMoves;
+                
+                if (flippedRunes[0].dataset.rune === flippedRunes[1].dataset.rune) {
+                    flippedRunes.forEach(c => c.classList.add('matched'));
+                    matchedRunePairs++;
+                    flippedRunes = [];
+                    
+                    if (matchedRunePairs === 6) {
+                        setTimeout(() => {
+                            alert(`✦ The magic is unlocked! You completed the ritual in ${runeMoves} moves! ✦`);
+                        }, 500);
+                    }
+                } else {
+                    setTimeout(() => {
+                        flippedRunes.forEach(c => {
+                            c.classList.remove('flipped');
+                            c.textContent = '✦';
+                        });
+                        flippedRunes = [];
+                    }, 1000);
+                }
+            }
+        }
+
+
+        // Dragon Quiz
+        const dragonQuestions = [
+            {
+                question: "Which dragon is said to sleep beneath Mount Doom?",
+                options: ["Frostbane", "Ignis the Eternal", "Thunderwing", "Terramoth"],
+                correct: 1,
+                orb: "🔥"
+            },
+            {
+                question: "What do gold dragons collect besides treasure?",
+                options: ["Secrets", "Souls", "Wisdom and champions", "Nightmares"],
+                correct: 2,
+                orb: "👑"
+            },
+            {
+                question: "How fast can Thunderwing fly?",
+                options: ["100 mph", "Speed of sound", "Speed of light", "He never lands"],
+                correct: 1,
+                orb: "⚡"
+            },
+            {
+                question: "What is Nocturne's hoard made of?",
+                options: ["Gold", "Secrets and souls", "Ice crystals", "Gemstones"],
+                correct: 1,
+                orb: "🌑"
+            },
+            {
+                question: "How long has Terramoth been sleeping?",
+                options: ["1,000 years", "5,000 years", "10,000 years", "Since the beginning of time"],
+                correct: 2,
+                orb: "🌿"
+            },
+            {
+                question: "What can Frostbane's breath do besides freeze?",
+                options: ["Stop time", "Turn people to stone", "Create diamonds", "Summon storms"],
+                correct: 0,
+                orb: "❄️"
+            },
+            {
+                question: "Where does Aurelius live?",
+                options: ["In a mountain", "In the sea", "In the sun itself", "In the void"],
+                correct: 2,
+                orb: "☀️"
+            },
+            {
+                question: "What happens to those chosen by Aurelius?",
+                options: ["They become dragons", "They receive a wish", "They gain immortality", "They become gold"],
+                correct: 1,
+                orb: "⭐"
+            }
+        ];
+
+
+        let currentDragonQ = 0;
+        let dragonScore = 0;
+        let dragonAnswered = false;
+
+
+        function loadDragonQuestion() {
+            if (currentDragonQ >= dragonQuestions.length) {
+                document.getElementById('quizQuestion').textContent = `✦ The dragons acknowledge your wisdom! Final Score: ${dragonScore}/${dragonQuestions.length} ✦`;
+                document.getElementById('quizOptions').innerHTML = '';
+                document.getElementById('dragonNextBtn').style.display = 'none';
+                document.getElementById('quizScore').textContent = `You have earned the Mark of the Wyrm!`;
+                document.getElementById('elementOrb').textContent = '🐉';
+                document.getElementById('elementOrb').style.background = 'radial-gradient(circle, #ffd700 0%, #c0c0c0 50%, #000000 100%)';
+                return;
+            }
+            
+            const q = dragonQuestions[currentDragonQ];
+            document.getElementById('quizQuestion').textContent = `Question ${currentDragonQ + 1}: ${q.question}`;
+            document.getElementById('elementOrb').textContent = q.orb;
+            
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.onclick = () => selectDragonAnswer(index);
+                optionsDiv.appendChild(btn);
+            });
+            
+            dragonAnswered = false;
+            document.getElementById('dragonNextBtn').style.display = 'none';
+            document.getElementById('quizScore').textContent = `Score: ${dragonScore}/${currentDragonQ}`;
+        }
+
+
+        function selectDragonAnswer(index) {
+            if (dragonAnswered) return;
+            dragonAnswered = true;
+            
+            const q = dragonQuestions[currentDragonQ];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            if (index === q.correct) {
+                options[index].classList.add('correct');
+                dragonScore++;
+            } else {
+                options[index].classList.add('wrong');
+                options[q.correct].classList.add('correct');
+            }
+            
+            document.getElementById('quizScore').textContent = `Score: ${dragonScore}/${currentDragonQ + 1}`;
+            document.getElementById('dragonNextBtn').style.display = 'block';
+        }
+
+
+        function nextDragonQuestion() {
+            currentDragonQ++;
+            loadDragonQuestion();
+        }
+
+
+        // Read Legends
+        function readLegend(legendId) {
+            const legends = {
+                rider: `The Last Dragon Rider - Full Legend
+
+
+When the great war came, all dragon riders were called to battle. All except Kael, youngest of the order, left behind to guard the hatcheries. He thought his war would be quiet. He was wrong.
+
+
+Kael was seventeen, barely more than a boy, with only his father's sword and a dragonet named Ember who was too young to fly. The other riders laughed as they departed on their great wyrms. "Guard the eggs well, little keeper," they said. "We'll return with glory."
+
+
+But they didn't return. The war consumed them all—riders and dragons alike. For three months, Kael waited in the mountain fortress, alone except for Ember and the eighty-seven dragon eggs in the hatchery.
+
+
+On the ninety-first day, the mountain shook. Not from war drums, but from something older. Something waking.
+
+
+Kael descended into the deepest cavern, where no rider had gone for centuries. There, coiled around a pillar of obsidian, was Vorthax the Undying—a dragon of the old age, before riders, before wars, before men. He had been sleeping for ten thousand years. And Kael had woken him.
+
+
+"You smell of dragon," Vorthax rumbled, his voice like grinding stone. "But you are small. Weak. Prey."
+
+
+Kael should have run. Any wise person would have. But he looked at Vorthax and saw not a monster, but a creature in pain. The great wyrm's scales were cracked and bleeding, his wings torn, his fire dim.
+
+
+"The war," Kael realized. "The war disturbed your sleep."
+
+
+Vorthax roared, shaking the mountain. "The war! Always the war! Little creatures with little swords, disturbing the eternal dark!" He lunged, jaws wide enough to swallow a horse.
+
+
+Ember—tiny, flightless Ember—stood between them. She spread her wings, still soft with youth, and hissed smoke. She was the size of Vorthax's eye. He could have crushed her with a thought.
+
+
+But he stopped. He stared. And slowly, the madness faded from his ancient eyes.
+
+
+"A hatchling," he whispered. "I have not seen a hatchling in... in..."
+
+
+"Ten thousand years," Kael said, lowering his sword. "You've been alone for ten thousand years."
+
+
+Vorthax collapsed. The mountain shook again, but this time with grief, not rage. "They all left," he said, and his voice was small now, like wind through empty halls. "The others. They went to the stars, or they died, or they slept deeper than I could reach. I stayed to guard the way. But no one ever came."
+
+
+Kael did something no rider had ever done. He approached the ancient dragon without fear, and he placed his hand on Vorthax's snout. The scales were hot enough to burn, but Kael didn't pull away.
+
+
+"I'm here," he said. "I'm here now."
+
+
+For three days, Kael tended to Vorthax's wounds. He brought water from the mountain streams and fish from the deep lakes. He talked—about the war, about the other riders, about the world above. And Vorthax listened.
+
+
+On the fourth day, the enemy came.
+
+
+Not the army from the war. Something worse. The Sorcerer-Kings had sent a drake—twisted, corrupted, nothing but hunger and hate. It came for the hatchery, for the eggs, for the future of dragonkind.
+
+
+Kael stood in its path with his father's sword. He knew he would die. But he would die standing.
+
+
+Vorthax rose behind him. Ten thousand years of loneliness ended. Ten thousand years of pain forgotten. The ancient dragon spread his wings—torn but still vast—and for the first time in an age, he roared with joy.
+
+
+"RIDER!" he bellowed. "CLIMB!"
+
+
+Kael didn't hesitate. He scrambled onto Vorthax's back, and together they flew. Not gracefully—Vorthax was wounded, Kael untrained—but they flew.
+
+
+The battle lasted an hour. Vorthax's fire, dimmed by age, still burned hotter than any forge. Kael's sword found the drake's eye. And when it fell, the mountain itself seemed to sigh with relief.
+
+
+They landed badly, crashing into the snow. Kael's leg was broken. Vorthax's wings would never fully heal. But they were alive.
+
+
+"You're not a rider," Vorthax said, as Kael bandaged his wounds. "You're too small. Too young. Too foolish."
+
+
+"I know," Kael said.
+
+
+"Good," Vorthax rumbled. "Riders are arrogant. They think they own the sky. You..." He paused, considering. "You are a partner. A friend. That is older than riding. That is what dragons and humans were meant to be."
+
+
+They stayed in the mountain for seven years. Kael grew to manhood; Vorthax grew strong again, if not whole. Ember grew into a great fire wyrm, the last of her kind. And when they finally emerged, the war was over, the Sorcerer-Kings defeated, the world changed.
+
+
+But some things remained. The bond between a human and a dragon. The trust between friends. The knowledge that even in the darkest cave, even after ten thousand years of loneliness, you are never truly alone.
+
+
+Kael became the first Dragon-Friend, not Rider. And Vorthax? Vorthax finally slept, not in loneliness, but in peace.
+
+
+The hatchery still stands. The eggs still hatch. And if you go there, on a quiet night, you can see them—boy and dragon, flying through the stars, keeping watch over the future.`,
+
+
+                curse: `The Curse of the Golden Hoard - Full Legend
+
+
+King Aldric was the richest man in the world. His vaults held more gold than some nations. His crown was studded with diamonds the size of fists. Yet when he heard of Aurelius's infinite hoard, he wanted it.
+
+
+"Imagine," he told his court wizard, "a dragon with no end to his treasure. Enough gold to buy kingdoms. Enough to buy gods."
+
+
+The wizard, whose name was Malthus and who was wiser than his king, warned him. "Aurelius is no mere beast, my liege. He is the father of dragons. His hoard is not stolen—it is created. He is the hoard. To take from him is to take from the sun itself."
+
+
+Aldric didn't listen. He commanded Malthus to forge a weapon that could kill a god.
+
+
+For three years, Malthus worked in secret. He traveled to the edges of the world, gathering materials. Star-metal from fallen skies. Ice from the top of the world that never melted. A single drop of dragon's blood, donated willingly by a dying wyrm who wanted to spite Aurelius for some ancient grudge.
+
+
+From these, he forged a ring. Simple, unadorned, but when worn, it would turn a dragon's heart to stone.
+
+
+"Use it," Malthus said, delivering the ring to Aldric, "and Aurelius will die. But know this—the dragon does not guard his hoard. He IS his hoard. To kill him is to kill the concept of value itself. Gold will become worthless. Gems will be mere rocks. The economy of the world will collapse."
+
+
+"Then I will be the only one with wealth," Aldric said, sliding the ring onto his finger. "I will be the economy."
+
+
+He climbed the mountain where Aurelius was said to dwell. For forty days he climbed, through storms and avalanches and creatures that should not exist. The ring protected him, turning aside every danger.
+
+
+On the fortieth day, he reached the summit. And there, coiled around a peak that touched the clouds, was Aurelius.
+
+
+The dragon was gold. Not colored gold, or covered in gold—he was gold, living precious metal, scales that reflected not just light but possibility itself. His eyes were molten suns. His breath was the dawn.
+
+
+"Little king," Aurelius said, and his voice was warm and terrible. "You have come to kill me."
+
+
+"I have come to take what should be mine," Aldric said, raising the ring. "Your hoard. Your power. Your immortality."
+
+
+Aurelius laughed. It sounded like bells, like thunder, like the first breath of creation. "You think you can steal from me? I am the first treasure. The original wealth. Before me, there was no concept of 'having.' I invented ownership. I am the hoard."
+
+
+"Then I'll own you," Aldric said, and he activated the ring.
+
+
+The magic surged out, black and cold, striking Aurelius in the heart. The dragon convulsed. His golden scales turned gray, then white, then stone. He fell from the mountain, shattering against the rocks below.
+
+
+Aldric descended, laughing, already planning how he would spend his infinite wealth. He reached the broken body of the dragon and began to pry open the jaws, where he knew the greatest treasures were kept.
+
+
+But Aurelius's eye opened. Stone, now, but still aware. Still conscious.
+
+
+"You wished to own me," the dragon said, his voice cracking like breaking rock. "So be it."
+
+
+The transformation was instant. Aldric felt his flesh harden, his blood turn to molten gold, his bones to platinum. He tried to scream, but his throat became a precious metal tube that could make no sound. He tried to run, but his legs fused together, becoming a statue's pedestal.
+
+
+He became gold. Pure, perfect gold, in the shape of a terrified king.
+
+
+Aurelius, freed from the stone curse by the sacrifice of his attacker, gathered the golden statue. "A fine addition to my hoard," he said, and there was sadness in his voice. "You wanted to own me, little king. Now you will be owned. Forever."
+
+
+The statue was placed in the deepest chamber of Aurelius's cave, where the light of the sun never reached. And there Aldric remains, conscious, aware, staring into the dark for eternity, surrounded by wealth he can never spend, unable to move, unable to die, the richest man in the world.
+
+
+Malthus found him, centuries later, when he came seeking his king. He recognized the face, frozen in that final moment of triumph turned to horror. He wept, then he laughed, then he wept again.
+
+
+"Did I not warn you?" he asked the statue. "Did I not say that the dragon IS the hoard? You wanted to own him. Now you are owned."
+
+
+He left Aldric there, in the dark, with only the dragon's gold for company. And sometimes, when the wind blows through the mountain caves, you can hear a sound like screaming. Or maybe it's just the metal, cooling and contracting.
+
+
+Aurelius still lives. His hoard is infinite, as it always was. And in its depths, a golden king learns the true price of greed.
+
+
+The ring? Malthus destroyed it. But the curse remains, waiting for the next fool who thinks they can steal from a god.`,
+
+
+                daughter: `The Dragon's Daughter - Full Legend
+
+
+They found her in the ashes.
+
+
+The village of Thornhaven was gone—burned to the ground in a single night. The dragon Ignis had passed through, and where dragons pass, nothing remains. The searchers expected to find nothing but bones.
+
+
+Instead, they found a child.
+
+
+She was three years old, sitting in the center of the devastation, surrounded by a circle of unburned ground. Ash covered her like snow, but she was unharmed. In her lap was a dragon scale, larger than her head, glowing with residual heat.
+
+
+She didn't cry. She looked up at the searchers with eyes that glowed like embers and said, "Papa said to wait here."
+
+
+The monks of the Silent Order took her in. They named her Cinder, for the world she was born from, and they raised her as best they could. But Cinder was not like other children.
+
+
+She never cried. She never laughed. She spoke rarely, and when she did, her voice was low and warm, like coals in a hearth. She could see in the dark. She could start fires with a thought—not wild flames, but controlled, precise heat.
+
+
+And every night, she climbed to the highest tower and looked east, toward Mount Doom.
+
+
+"Why do you watch the mountain?" the abbot asked her, when she was twelve.
+
+
+"Papa is there," she said. "He told me to wait until I'm ready. Then I can come home."
+
+
+The abbot knew of Ignis. Everyone knew of Ignis—the Eternal Flame, the Doom of Cities, the dragon who had burned a thousand villages including Cinder's own. He wanted to tell her that Ignis was not her father, that the dragon had spared her on a whim, that she was human, not monster.
+
+
+But he looked into her eyes—gold and red and ancient—and he said nothing.
+
+
+On her seventeenth birthday, Cinder left the monastery. She didn't say goodbye. She simply walked east, into the ashlands, toward Mount Doom.
+
+
+The journey took three months. She passed through the Scorched Plains, where nothing grew and the ground was warm to the touch. She crossed the River of Steam, which boiled anything that fell into it. She climbed the foothills of the mountain itself, where the air was thick with sulfur and smoke.
+
+
+And on the ninety-first day, she reached the summit.
+
+
+Ignis was waiting.
+
+
+He was larger than she remembered, or perhaps she had been smaller. His scales were cooling lava, black and red and glowing from within. His eyes were the size of wagon wheels, and they looked at her with something that might have been love.
+
+
+"You came," he said, and the mountain shook with his voice.
+
+
+"You told me to," she said.
+
+
+"I told a child to wait. I did not think you would actually come. Humans are fragile. Short-lived. They forget."
+
+
+"I didn't forget," Cinder said. She held up the scale, the one she had carried for fourteen years. It was still warm. "You gave me this. You said it was a piece of your heart. You said if I kept it, I could find you again."
+
+
+Ignis lowered his massive head until he was eye-level with her. "Do you know why I spared you? Why I burned your village but saved you?"
+
+
+"Tell me."
+
+
+"Because you looked at me," the dragon said. "While everyone else ran or screamed or fought, you looked at me. And in your eyes, I saw recognition. You were three years old, and you understood me better than any scholar, any knight, any dragon rider."
+
+
+He reached out with one massive claw, gently, so gently, and touched her cheek. "You are my daughter, Cinder. Not by blood—your parents were simple farmers who died in the fire. But by choice. By spirit. You have the soul of a dragon in a human body."
+
+
+"And what does that mean?" she asked.
+
+
+"It means you have a choice." Ignis pulled back, spreading his wings, revealing the vastness of his hoard—gold and gems and artifacts from ages past. "Stay with me, learn from me, become what you were meant to be. Or return to the human world, live your short life, die your quiet death. I will love you either way."
+
+
+Cinder looked at the hoard. At the dragon. At the scale in her hand, still warm after all these years.
+
+
+"I have a third option," she said.
+
+
+She reached into the hoard and pulled out a sword—not a dragon's treasure, but a knight's, lost centuries ago. It was still sharp.
+
+
+"I'll be the bridge," she said. "Between your world and theirs. Someone who understands both. Someone who can stop the burning."
+
+
+Ignis stared at her. Then he laughed, and the mountain shook, and for miles around, people thought the volcano was erupting.
+
+
+"You want to negotiate with me?" he rumbled. "A human, armed with a sword, standing in my lair, wants to make a deal?"
+
+
+"Not a deal," Cinder said. "A promise. I'll visit you. Learn from you. But I'll also live among them, teach them, protect them from you—and you from them. Because I love you, Papa. But I also love them. Even though they fear me."
+
+
+Ignis was silent for a long time. Then he reached out again, and this time, he placed a scale in her hand—fresh, warm, humming with power.
+
+
+"Take this," he said. "If you ever need me, burn it. I will come, no matter the cost. And Cinder?"
+
+
+"Yes?"
+
+
+"Make them understand. Make them see that we are not monsters. That we are ancient, and lonely, and capable of love. If anyone can do it, it is you. My daughter. My bridge."
+
+
+Cinder left the mountain that day, the scale secure against her heart. She became a legend in her own right—the Dragon's Daughter, who walked between worlds, who spoke with wyrms and kings with equal ease, who prevented wars and forged treaties.
+
+
+And every year, on the anniversary of the burning, she returns to Mount Doom. She sits with her father, and they talk, and sometimes, just sometimes, the world is quiet for a little while.
+
+
+The village of Thornhaven was never rebuilt. But a new settlement grew nearby, called Bridgeport, where humans and dragons meet in peace. In the center of town is a statue—not of a warrior, but of a girl holding a scale, looking east with eyes that glow like embers.
+
+
+And if you go there, on a quiet night, you can see her—walking up the mountain, the dragon's daughter, going home.`,
+
+
+                war: `The War of Wyrms and Men - Full Legend
+
+
+For three thousand years, dragons ruled the sky.
+
+
+They were gods, then. Not worshipped, exactly—worship implies choice, and there was no choice when a creature that could level a city with a breath passed overhead. Humans survived at the dragons' pleasure, offering tribute, building temples, staying small and quiet and alive.
+
+
+The dragons took what they wanted. Gold, gems, art, sometimes people. They were not cruel, exactly. They were simply so far above humanity that the difference between a person and a sheep was academic. You would no more negotiate with a dragon than you would with a volcano.
+
+
+This was the age of the Wyrm Lords. The world was divided into territories—Ignis claimed the volcanic ranges, Frostbane the frozen north, Thunderwing the storm-wracked seas. They fought each other sometimes, sky-battles that reshaped mountains and boiled oceans, but humans were merely collateral damage. Barely worth noticing.
+
+
+Then came the Sorcerer-Kings.
+
+
+They began as priests, serving the dragons, learning their ways. They discovered that dragon magic was not innate—it was learned, passed down through millennia of existence. And they realized that if a human could learn that magic, they could bind a dragon to their will.
+
+
+The first binding took fifty years. A hundred mages, working in secret, channeling their life force into a single spell. They caught a young dragon, barely three centuries old, and they broke his will. They made him obey.
+
+
+His name was Ash, and he screamed for three days as they tore his soul apart and rebuilt it around their commands. When they were done, he was a weapon. A flying fortress of fire and death, controlled by a single man.
+
+
+The Sorcerer-Kings built an empire on Ash's back. They conquered cities, nations, entire continents. And with each victory, they captured more dragons, bound them, built their army.
+
+
+The elder wyrms noticed. For the first time in history, Ignis and Frostbane, Thunderwing and Terramoth, even Nocturne from her void—they gathered. They spoke. They agreed on one thing: humanity had become a threat.
+
+
+The war lasted four hundred years.
+
+
+It was not a war of battles, exactly. Dragons do not fight in formations. It was a war of extinction—dragons burning cities, Sorcerer-Kings binding wyrms, both sides growing more desperate, more brutal, more willing to do anything to win.
+
+
+The low point came at the Siege of Valdoria. The Sorcerer-Kings had bound Aurelius himself—the father of dragons, the first treasure. They used him to destroy the dragon stronghold of Mount Celestia, killing three hundred wyrms in a single day.
+
+
+But Aurelius, even bound, was too powerful. The spell shattered. The backlash killed every Sorcerer-King in existence, and Aurelius, freed but wounded, flew into the sun and has not been seen since.
+
+
+Without their leaders, the human armies collapsed. The remaining bound dragons were freed, most dying from the trauma of their enslavement. The free wyrms, led by Ignis, descended on human civilization with a fury that had never been seen before.
+
+
+They didn't just burn cities. They erased them. They salted the earth. They hunted humans like humans had hunted them.
+
+
+For fifty years, it seemed humanity would end.
+
+
+Then came the Pact of Asheth.
+
+
+A human girl named Lira climbed Mount Doom. She carried no weapon, no spell, no tribute. She carried only a question.
+
+
+"Why?" she asked Ignis, standing in his lair surrounded by the bones of her people. "Why do you kill us? We freed the bound dragons. The Sorcerer-Kings are dead. Why do you still punish us?"
+
+
+Ignis could have burned her. Should have, by all rights. But he looked at her—small, fragile, fearless—and he saw something he hadn't seen in four centuries of war. He saw understanding.
+
+
+"You bound us," he said. "You broke us. You made us slaves."
+
+
+"A few of us did," Lira said. "Most of us just tried to survive. Just like most of you didn't burn our villages before the war. We're not all monsters, Ignis. Just like you're not all monsters."
+
+
+"Your kind enslaved us."
+
+
+"And your kind burned my family alive. If we keep counting sins, we'll count until the world ends."
+
+
+Ignis was silent for a long time. Then he said, "What do you propose?"
+
+
+"The Pact. We stop fighting. You stop hunting us. We leave your territories, you leave ours. We build walls between our worlds, but we leave doors in them. For trade. For communication. For peace."
+
+
+"And if I refuse?"
+
+
+"Then you kill me, and the war continues, and eventually, someone will bind you again. Because that's what desperation does, Ignis. It creates more Sorcerer-Kings. The only way to stop that is to give us hope."
+
+
+Ignis laughed. It was the first time he had laughed in centuries. "You bargain with me? A human? With nothing to offer?"
+
+
+"I offer understanding," Lira said. "I offer the chance to be more than a monster. To be a person. Isn't that worth more than gold?"
+
+
+The Pact was signed in dragon fire and human blood. The war ended. The Dragon-Friend order was founded, humans who would live among dragons, learn from them, speak for them. The riders were disbanded—never again would dragons be mounts or weapons.
+
+
+That was a thousand years ago.
+
+
+Today, the world is different. Dragons are rare, now—too rare, some say. They sleep in their hoards, waking rarely, speaking to few. Humans have forgotten the war, forgotten the fear, forgotten why they should be grateful for the peace.
+
+
+But some remember. The Dragon-Friends still climb the mountains. The Pact still holds. And in the highest peaks, the ancient wyrms wait, patient as stone, for the day when they will be needed again.
+
+
+Because the dragons remember. They always remember. And they hope, in their ancient, alien way, that they will never have to teach humanity fear again.
+
+
+But they will, if they must. They are dragons. They are eternal. And they will not be bound again.`
+            };
+            
+            alert(legends[legendId]);
+        }
+
+
+        // Initialize
+        window.onload = function() {
+            initRuneGame();
+            loadDragonQuestion();
+        };
+    </script>
+</body>
+</html>
